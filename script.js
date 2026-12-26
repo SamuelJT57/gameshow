@@ -1,4 +1,3 @@
-
 /* ==========================================
    FAMILY FORTUNE
    Main game engine
