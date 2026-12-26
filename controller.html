@@ -1,1 +1,87 @@
-*
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Family Fortune | Host Controller</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js" defer></script>
+</head>
+
+<body data-page="controller">
+  <header class="topbar">
+    <div class="brand">★ FAMILY FORTUNE</div>
+    <span class="host-label">HOST CONTROL</span>
+  </header>
+
+  <main class="control-layout">
+    <section id="login-panel" class="control-card">
+      <h1>Host Login</h1>
+      <p>Sign in to control Family Fortune.</p>
+      <form id="login-form">
+        <label>Email</label>
+        <input id="host-email" type="email" required placeholder="Your email">
+        <label>Password</label>
+        <input id="host-password" type="password" required placeholder="Your password">
+        <button class="primary-button" type="submit">SIGN IN</button>
+      </form>
+      <p id="login-message" class="message"></p>
+    </section>
+
+    <section id="host-panel" class="hidden">
+      <div class="control-card">
+        <div class="section-title">
+          <h1>Game Control</h1>
+          <button id="logout-button" class="small-button">LOG OUT</button>
+        </div>
+        <div id="host-status" class="message">Signed in.</div>
+
+        <div id="create-game-area">
+          <h2>Start a new game</h2>
+          <label>Player 1</label><input id="player1" value="Player 1">
+          <label>Player 2</label><input id="player2" value="Player 2">
+          <label>Player 3</label><input id="player3" value="Player 3">
+          <label>Player 4</label><input id="player4" value="Player 4">
+          <button id="create-game-button" class="primary-button">CREATE GAME</button>
+        </div>
+
+        <div id="active-game-area" class="hidden">
+          <div class="room-code-box">
+            ROOM CODE
+            <strong id="host-room-code">----</strong>
+            <button id="copy-links-button" class="small-button">COPY GAME LINKS</button>
+          </div>
+
+          <h2>Choose a puzzle</h2>
+          <label for="puzzle-select">Puzzle</label>
+          <select id="puzzle-select"></select>
+          <button id="load-puzzle-button" class="primary-button">LOAD PUZZLE</button>
+
+          <h2>Wheel controls</h2>
+          <button id="spin-button" class="primary-button">🎡 SPIN THE WHEEL</button>
+          <div id="spin-output" class="result-box">Ready to spin!</div>
+
+          <h2>Letter controls</h2>
+          <label for="letter-input">Choose a letter</label>
+          <input id="letter-input" maxlength="1" placeholder="A" autocomplete="off">
+          <button id="select-letter-button" class="secondary-button">SELECT LETTER</button>
+          <div id="letter-status" class="message">No letter selected.</div>
+          <button id="reveal-next-button" class="primary-button">REVEAL NEXT LETTER</button>
+          <button id="reveal-all-button" class="solve-button">🏆 SOLVE PUZZLE</button>
+
+          <h2>Turn and score controls</h2>
+          <div class="two-buttons">
+            <button id="next-player-button" class="secondary-button">NEXT PLAYER</button>
+            <button id="next-round-button" class="secondary-button">NEXT ROUND</button>
+          </div>
+          <div id="score-controls"></div>
+
+          <button id="end-game-button" class="danger-button">END GAME</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
