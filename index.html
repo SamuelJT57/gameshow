@@ -2,153 +2,79 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wheel Of Fortune - ST Slider</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Family Fortune | Game Display</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js" defer></script>
 </head>
-<body>
 
-<header class="topbar">
-    <div class="brand-mark">WOF</div>
-    <div>
-        <p class="eyebrow">FAMILY GAME NIGHT</p>
-        <h1>FAMILY <span>FORTUNE</span></h1>
+<body data-page="tv">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">★</span>
+      FAMILY FORTUNE
     </div>
-    <div class="round-pill" id="roundLabel">ROUND 1</div>
-</header>
+    <div class="room-info">
+      ROOM <span id="room-code">----</span>
+      <span id="connection-status" class="status">CONNECTING</span>
+    </div>
+  </header>
 
-<main class="game-shell">
-
-    <section class="stage">
-
-        <div class="stage-heading">
-            <span class="live-dot"></span>
-            <span id="statusText">HOST: SET UP THE ROUND</span>
-            <span class="category" id="categoryLabel">CATEGORY: PHRASE</span>
-        </div>
-
-        <div class="board-frame">
-            <div class="puzzle-board" id="puzzleBoard"></div>
-            <div class="board-footer">
-                <span>FAMILY FORTUNE</span>
-                <span id="puzzleProgress">0 / 0 LETTERS REVEALED</span>
-            </div>
-        </div>
-
-        <div class="play-area">
-
-            <div class="wheel-column">
-                <div class="wheel-wrap">
-                    <div class="wheel-pointer"></div>
-                    <div class="wheel" id="wheel">
-                        <div class="wheel-center">SPIN</div>
-                    </div>
-                </div>
-
-                <button class="primary-button spin-button" id="spinButton">
-                    SPIN THE WHEEL
-                </button>
-
-                <div class="wheel-result" id="wheelResult">
-                    Ready when you are
-                </div>
-            </div>
-
-            <div class="action-column">
-
-                <div class="turn-card">
-                    <p class="eyebrow">CURRENT TURN</p>
-                    <h2 id="currentPlayer">Player 1</h2>
-                    <p id="turnInstruction">Spin the wheel to begin.</p>
-                </div>
-
-                <div class="guess-card">
-
-                    <label for="letterInput">GUESS A LETTER</label>
-
-                    <div class="guess-row">
-                        <input id="letterInput" maxlength="1" placeholder="A">
-                        <button class="primary-button" id="guessButton">
-                            GUESS
-                        </button>
-                    </div>
-
-                    <button class="secondary-button" id="buyVowelButton">
-                        BUY A VOWEL - $250
-                    </button>
-
-                    <div class="solve-row">
-                        <input id="solveInput" placeholder="Solve the puzzle...">
-                        <button class="secondary-button" id="solveButton">
-                            SOLVE
-                        </button>
-                    </div>
-
-                    <p class="small-note" id="actionMessage">
-                        Host: choose a player, then spin.
-                    </p>
-
-                </div>
-            </div>
-        </div>
+  <main class="tv-layout">
+    <section class="game-heading">
+      <div>
+        <p class="eyebrow">WELCOME TO</p>
+        <h1>FAMILY <span>FORTUNE</span></h1>
+      </div>
+      <div class="round-display">
+        <span>ROUND</span>
+        <strong id="round-number">1</strong>
+      </div>
     </section>
 
-    <aside class="sidebar">
+    <section class="wheel-panel">
+      <div class="wheel-wrap">
+        <div class="wheel-pointer"></div>
+        <div id="wheel" class="wheel">
+          <div class="wheel-center">FF</div>
+        </div>
+      </div>
+      <div class="wheel-result">
+        <span>WHEEL RESULT</span>
+        <strong id="wheel-result">READY TO SPIN</strong>
+      </div>
+    </section>
 
-        <section class="players-card">
-            <div class="section-title">
-                <h2>PLAYERS</h2>
-                <span>4 CONTESTANTS</span>
-            </div>
-            <div id="playersList" class="players-list"></div>
-        </section>
+    <section class="puzzle-panel">
+      <div class="puzzle-heading">
+        <span>THE PUZZLE</span>
+        <span id="puzzle-category">WAITING FOR GAME</span>
+      </div>
+      <div id="puzzle-board" class="puzzle-board">
+        <div class="waiting-message">WAITING FOR THE HOST</div>
+      </div>
+      <div class="puzzle-footer">
+        <span>LET'S PLAY!</span>
+        <span id="revealed-count">0 LETTERS REVEALED</span>
+      </div>
+    </section>
 
-        <section class="host-card">
-            <div class="section-title">
-                <h2>HOST CONSOLE</h2>
-                <span>HOST ONLY</span>
-            </div>
+    <section class="player-panel">
+      <h2>PLAYER SCORES</h2>
+      <div id="player-scores" class="player-scores">
+        <div class="waiting-message">Players will appear here</div>
+      </div>
+    </section>
 
-            <label for="playerSelect">Active player</label>
+    <section class="turn-banner" id="turn-banner">
+      WAITING FOR THE GAME TO BEGIN
+    </section>
+  </main>
 
-            <select id="playerSelect">
-                <option value="0">Player 1</option>
-                <option value="1">Player 2</option>
-                <option value="2">Player 3</option>
-                <option value="3">Player 4</option>
-            </select>
-
-            <div class="host-grid">
-                <button class="host-button" id="nextPlayerButton">Next player</button>
-                <button class="host-button" id="newRoundButton">New round</button>
-                <button class="host-button" id="revealButton">Reveal puzzle</button>
-                <button class="host-button danger" id="resetScoresButton">Reset scores</button>
-            </div>
-
-            <div class="host-divider"></div>
-
-            <label for="puzzleSelect">Load a puzzle</label>
-            <select id="puzzleSelect"></select>
-
-            <button class="host-button full" id="loadPuzzleButton">
-                Load selected puzzle
-            </button>
-
-            <p class="host-tip">
-                Host controls the game while everyone watches the screen.
-            </p>
-        </section>
-
-    </aside>
-</main>
-
-<footer>
-    AN ORIGINAL FAMILY GAME NIGHT PROJECT
-</footer>
-
-<script src="puzzles/puzzles.js"></script>
-<script src="script.js"></script>
-
+  <footer class="tv-footer">
+    FAMILY FORTUNE • FAMILY GAME NIGHT
+  </footer>
 </body>
 </html>
