@@ -1,1 +1,39 @@
-*
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Family Fortune | Letter Operator</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js" defer></script>
+</head>
+
+<body data-page="operator">
+  <header class="topbar">
+    <div class="brand">★ FAMILY FORTUNE</div>
+    <span class="host-label">LETTER OPERATOR</span>
+  </header>
+
+  <main class="operator-layout">
+    <section class="control-card">
+      <h1>Letter Operator</h1>
+      <p>Tap the matching tiles as the host reveals them!</p>
+      <div class="room-entry">
+        <label for="operator-room">Room code</label>
+        <input id="operator-room" maxlength="6" placeholder="ROOM CODE">
+        <button id="operator-join-button" class="primary-button">JOIN GAME</button>
+      </div>
+      <div id="operator-status" class="message">Waiting to join a game.</div>
+      <div id="operator-category" class="puzzle-heading"></div>
+      <div id="operator-board" class="puzzle-board">
+        <div class="waiting-message">Enter a room code to begin.</div>
+      </div>
+      <div class="operator-note">
+        Your taps are for show only. The host controls all actual letter reveals.
+      </div>
+    </section>
+  </main>
+</body>
+</html>
